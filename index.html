@@ -3,292 +3,511 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pumbuki Trading CC | Turning Land Into Legacy</title>
+  <title>Pumbuki Trading CC | Premium Construction & Real Estate</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    /* Global Styles */
     :root {
-      --primary-gold: #d4af37;
-      --secondary-gold: #f3e5ab;
-      --dark-bg: #121212;
-      --card-bg: #1e1e1e;
-      --text-light: #f5f5f5;
-      --text-muted: #b0b0b0;
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7);
+      --bg-dark: #0a0a0a;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(212, 175, 55, 0.25);
+      --text-main: #FFFFFF;
+      --text-sub: #A0A0A0;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--dark-bg);
-      color: var(--text-light);
-      line-height: 1.6;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
     }
 
-    /* Header & Navigation */
+    /* Ambient Glow Effects */
+    .glow-bg {
+      position: fixed;
+      top: -20%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, rgba(0,0,0,0) 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navigation */
     header {
-      background-color: rgba(18, 18, 18, 0.95);
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-      padding: 1rem 5%;
+      width: 100%;
+      padding: 1.2rem 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      z-index: 1000;
     }
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--primary-gold);
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: normal;
+    .brand-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
     }
 
     nav a {
-      color: var(--text-light);
+      color: var(--text-main);
       text-decoration: none;
-      margin-left: 1.5rem;
-      transition: color 0.3s;
+      margin-left: 2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
     }
 
     nav a:hover {
-      color: var(--primary-gold);
+      color: var(--gold-primary);
     }
 
     /* Hero Section */
     .hero {
-      padding: 6rem 5% 4rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      background: linear-gradient(180deg, rgba(18,18,18,0.8) 0%, rgba(18,18,18,1) 100%), 
-                  radial-gradient(circle at center, #2a2a2a 0%, #121212 100%);
+      padding: 8rem 5% 4rem;
+      position: relative;
+    }
+
+    .badge {
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid var(--gold-primary);
+      background: rgba(212, 175, 55, 0.05);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
     }
 
     .hero h1 {
-      font-size: 2.8rem;
-      color: var(--primary-gold);
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero h1 span {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 700px;
-      margin: 0 auto 2rem;
+      color: var(--text-sub);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
     }
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(45deg, var(--primary-gold), var(--secondary-gold));
+    .cta-group {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      background: var(--gold-gradient);
       color: #000;
-      padding: 0.8rem 2rem;
-      font-weight: bold;
-      border-radius: 5px;
+      font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s;
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
     }
 
-    /* Services Section */
-    .services {
-      padding: 4rem 5%;
+    .btn-secondary {
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
     }
 
-    .section-title {
+    .btn-secondary:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Interactive Services Grid */
+    .services-section {
+      padding: 6rem 8%;
+    }
+
+    .section-header {
       text-align: center;
-      color: var(--primary-gold);
-      font-size: 2rem;
-      margin-bottom: 3rem;
-      text-transform: uppercase;
+      margin-bottom: 4rem;
     }
 
-    .grid {
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--text-sub);
+    }
+
+    .grid-container {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem;
     }
 
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 8px;
-      padding: 2rem;
-      text-align: center;
-      transition: border-color 0.3s;
-    }
-
-    .card:hover {
-      border-color: var(--primary-gold);
-    }
-
-    .card h3 {
-      color: var(--primary-gold);
-      margin-bottom: 1rem;
-    }
-
-    /* Why Choose Us Section */
-    .why-us {
-      background-color: #181818;
-      padding: 4rem 5%;
-    }
-
-    .benefits-list {
-      max-width: 600px;
-      margin: 0 auto;
-      list-style: none;
-    }
-
-    .benefits-list li {
-      margin-bottom: 1rem;
-      padding-left: 2rem;
-      position: relative;
-    }
-
-    .benefits-list li::before {
-      content: "✓";
-      color: var(--primary-gold);
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-    }
-
-    /* Contact Section */
-    .contact {
-      padding: 4rem 5%;
-      text-align: center;
-    }
-
-    .contact-box {
-      background-color: var(--card-bg);
-      border: 1px solid var(--primary-gold);
-      border-radius: 8px;
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
       padding: 2.5rem;
-      max-width: 600px;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transition: 0.5s;
+    }
+
+    .glass-card:hover::before {
+      left: 100%;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--gold-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .glass-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .glass-card p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Calculator Section */
+    .calculator-section {
+      padding: 6rem 8%;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(20,20,20,0.8) 50%, rgba(0,0,0,0) 100%);
+    }
+
+    .calc-container {
+      max-width: 800px;
       margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 3rem;
+      backdrop-filter: blur(10px);
     }
 
-    .contact-item {
-      margin: 1.5rem 0;
-      font-size: 1.1rem;
+    .calc-control {
+      margin-bottom: 2rem;
     }
 
-    .contact-item a {
-      color: var(--primary-gold);
-      text-decoration: none;
+    .calc-control label {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
     }
 
-    /* Footer */
+    .calc-control input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold-primary);
+    }
+
+    .calc-result {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(212, 175, 55, 0.05);
+      border-radius: 12px;
+      border: 1px dashed var(--gold-primary);
+    }
+
+    .calc-result span {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    /* Contact Form Section */
+    .contact-section {
+      padding: 6rem 8%;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 3rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
     footer {
       text-align: center;
-      padding: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
+      padding: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
       font-size: 0.9rem;
     }
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 1rem;
-      }
-      nav a {
-        margin: 0 0.8rem;
-      }
-      .hero h1 {
-        font-size: 2rem;
-      }
+    /* Floating WhatsApp Action */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      background-color: #25d366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
     }
   </style>
 </head>
 <body>
 
-  <!-- Header Section -->
+  <div class="glow-bg"></div>
+
+  <!-- Header -->
   <header>
-    <div class="logo">
-      PUMBUKI TRADING CC
-      <span>Turning Land Into Legacy</span>
-    </div>
+    <div class="brand-logo">Pumbuki Trading CC</div>
     <nav>
       <a href="#services">Services</a>
-      <a href="#why-us">Why Us</a>
+      <a href="#estimator">Estimate Project</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="hero">
-    <h1>Realize Your Property's Full Potential</h1>
-    <p>We deliver swift, transparent, and ethical real estate solutions. From land servicing to high-return investment options, we provide the blueprint for your growth.</p>
-    <a href="#contact" class="btn">Get in Touch</a>
+    <div class="badge">Next-Gen Real Estate & Construction</div>
+    <h1>Turning Land Into <span>Legacy</span></h1>
+    <p>We deliver high-tier construction services, land plot development, property flipping, and secure investment strategies tailored for maximum return.</p>
+    <div class="cta-group">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
   </section>
 
-  <!-- Services Section -->
-  <section id="services" class="services">
-    <h2 class="section-title">Our Services</h2>
-    <div class="grid">
-      <div class="card">
+  <!-- Services Grid -->
+  <section id="services" class="services-section">
+    <div class="section-header">
+      <h2>Our Premium Capabilities</h2>
+      <p>Precision execution across all branches of property and structural engineering.</p>
+    </div>
+
+    <div class="grid-container">
+      <div class="glass-card">
+        <div class="icon-box"><i class="fa-solid fa-helmet-safety"></i></div>
+        <h3>Construction & Building</h3>
+        <p>Full-scale residential and commercial builds, site layout preparation, and structural engineering execution with absolute precision.</p>
+      </div>
+
+      <div class="glass-card">
+        <div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
         <h3>Land Plot Servicing</h3>
-        <p>Comprehensive site preparation, land layout planning, and urban development solutions to unlock raw land value.</p>
+        <p>Complete land servicing solutions including site clearance, utility preparation, zoning strategy, and urban infrastructure setup.</p>
       </div>
-      <div class="card">
-        <h3>Property Flipping</h3>
-        <p>Expert, fast-turnaround property acquisitions and resales designed to maximize financial gains efficiently.</p>
+
+      <div class="glass-card">
+        <div class="icon-box"><i class="fa-solid fa-house-signal"></i></div>
+        <h3>Property & House Flipping</h3>
+        <p>Fast-track property enhancements and market resales engineered to capture optimal capital appreciation and rapid liquidation.</p>
       </div>
-      <div class="card">
-        <h3>Secure Investment Solutions</h3>
-        <p>Diversified, high-return property investment opportunities tailored for smart investors seeking growth.</p>
+
+      <div class="glass-card">
+        <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Property Investments</h3>
+        <p>High-yielding real estate options designed to protect and multiply your portfolio through structured property assets.</p>
+      </div>
+
+      <div class="glass-card">
+        <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Fast Cash Deals</h3>
+        <p>Direct buyouts and streamlined sales structures for clients seeking swift, hassle-free property liquidations.</p>
       </div>
     </div>
   </section>
 
-  <!-- Why Choose Us Section -->
-  <section id="why-us" class="why-us">
-    <h2 class="section-title">Our Commitment to Excellence</h2>
-    <ul class="benefits-list">
-      <li><strong>Swift & Ethical Deals:</strong> Transparent real estate transactions with complete integrity.</li>
-      <li><strong>Maximized Financial Returns:</strong> High-value strategies built to protect and grow your capital.</li>
-      <li><strong>Dedicated Professionals:</strong> Experienced guidance every step of the property journey.</li>
-    </ul>
-  </section>
+  <!-- Interactive Estimator -->
+  <section id="estimator" class="calculator-section">
+    <div class="section-header">
+      <h2>Interactive Project Estimator</h2>
+      <p>Select your scope to estimate project turnaround and focus strategy.</p>
+    </div>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <h2 class="section-title">Contact The Experts</h2>
-    <div class="contact-box">
-      <p>Ready to invest or discuss property solutions? Reach out today!</p>
-      
-      <div class="contact-item">
-        <strong>Phone / WhatsApp:</strong><br>
-        <a href="tel:+264817747142">+264 81 774 7142</a>
+    <div class="calc-container">
+      <div class="calc-control">
+        <label>Project Scope Scale: <span id="scale-value" style="color:var(--gold-primary)">Servicing / Flip</span></label>
+        <input type="range" id="scope-slider" min="1" max="3" value="1">
       </div>
-      
-      <div class="contact-item">
-        <strong>Email:</strong><br>
-        <a href="mailto:pumbukitradingcc@gmail.com">pumbukitradingcc@gmail.com</a>
+
+      <div class="calc-result">
+        <p>Estimated Engagement Focus</p>
+        <span id="estimated-output">Fast-Track Turnaround (1-3 Months)</span>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Contact Form -->
+  <section id="contact" class="contact-section">
+    <div class="section-header">
+      <h2>Connect With The Experts</h2>
+      <p>Directly contact our development team for immediate consultations.</p>
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="glass-card">
+        <h3>Contact Channels</h3>
+        <p style="margin-bottom: 1.5rem;">Reach out via phone or email for rapid project execution.</p>
+        <p><i class="fa-solid fa-phone" style="color:var(--gold-primary)"></i> +264 81 774 7142</p><br>
+        <p><i class="fa-solid fa-envelope" style="color:var(--gold-primary)"></i> pumbukitradingcc@gmail.com</p>
+      </div>
+
+      <form id="contact-form" action="https://formspree.io/f/pumbukitradingcc@gmail.com" method="POST">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Your Email Address" required>
+        <select name="service">
+          <option value="Construction">Construction & Building</option>
+          <option value="Land Servicing">Land Plot Servicing</option>
+          <option value="Property Flipping">Property Flipping</option>
+          <option value="Investments">Property Investments</option>
+          <option value="Fast Cash">Fast Cash Deals</option>
+        </select>
+        <textarea name="message" rows="5" placeholder="Project details or inquiry..." required></textarea>
+        <button type="submit" class="btn-primary" style="cursor: pointer;">Submit Consultation Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/264817747142" class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
   <footer>
-    <p>&copy; 2026 Pumbuki Trading CC. All Rights Reserved. | Invest In Your Tomorrow, Today.</p>
+    <p>&copy; 2026 Pumbuki Trading CC. All Rights Reserved. Turning Land Into Legacy.</p>
   </footer>
 
+  <script>
+    // Interactive Estimator Logic
+    const slider = document.getElementById('scope-slider');
+    const scaleValue = document.getElementById('scale-value');
+    const estimatedOutput = document.getElementById('estimated-output');
+
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      if (val == 1) {
+        scaleValue.innerText = "Servicing / House Flip";
+        estimatedOutput.innerText = "Fast-Track Turnaround (1-3 Months)";
+      } else if (val == 2) {
+        scaleValue.innerText = "Residential Construction";
+        estimatedOutput.innerText = "Standard Execution (3-8 Months)";
+      } else {
+        scaleValue.innerText = "Large Commercial / Land Development";
+        estimatedOutput.innerText = "Multi-Phase Deployment (8+ Months)";
+      }
+    });
+  </script>
 </body>
 </html>
